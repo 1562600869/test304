@@ -1,0 +1,28 @@
+digraph Dependencies {
+    rankdir=LR;
+    node [shape=box, style=filled];
+    "repositories.__init__.UserRepository" [label="repositories\n__init__\nUserRepository\n<<singleton>>", fillcolor="#90EE90"];
+    "repositories.__init__.OrderRepository" [label="repositories\n__init__\nOrderRepository\n<<prototype>>", fillcolor="#87CEFA"];
+    "repositories.__init__.ProductRepository" [label="repositories\n__init__\nProductRepository", fillcolor="#F0F0F0"];
+    "services.__init__.ConsoleLogger" [label="services\n__init__\nConsoleLogger", fillcolor="#F0F0F0"];
+    "services.__init__.UserService" [label="services\n__init__\nUserService\n<<singleton>>", fillcolor="#90EE90"];
+    "services.__init__.OrderService" [label="services\n__init__\nOrderService", fillcolor="#F0F0F0"];
+    "services.__init__.PaymentService" [label="services\n__init__\nPaymentService", fillcolor="#F0F0F0"];
+    "services.__init__.AppService" [label="services\n__init__\nAppService\n<<singleton>>", fillcolor="#90EE90"];
+    "services.__init__.CircularA" [label="services\n__init__\nCircularA", fillcolor="#F0F0F0"];
+    "services.__init__.CircularB" [label="services\n__init__\nCircularB", fillcolor="#F0F0F0"];
+    "services.__init__.UnusedService" [label="services\n__init__\nUnusedService", fillcolor="#F0F0F0"];
+    "interfaces.__init__.IRepository" [label="interfaces\n__init__\nIRepository", fillcolor="#F0F0F0"];
+    "interfaces.__init__.IService" [label="interfaces\n__init__\nIService", fillcolor="#F0F0F0"];
+    "interfaces.__init__.ILogger" [label="interfaces\n__init__\nILogger", fillcolor="#F0F0F0"];
+    "services.__init__.UserService" -> "repositories.__init__.UserRepository";
+    "services.__init__.UserService" -> "interfaces.__init__.ILogger";
+    "services.__init__.OrderService" -> "interfaces.__init__.ILogger";
+    "services.__init__.OrderService" -> "repositories.__init__.OrderRepository";
+    "services.__init__.PaymentService" -> "interfaces.__init__.ILogger";
+    "services.__init__.AppService" -> "services.__init__.UserService";
+    "services.__init__.AppService" -> "services.__init__.PaymentService";
+    "services.__init__.CircularA" -> "services.__init__.CircularB";
+    "services.__init__.CircularB" -> "services.__init__.CircularA";
+    "services.__init__.UnusedService" -> "interfaces.__init__.ILogger";
+}

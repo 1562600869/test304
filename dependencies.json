@@ -1,0 +1,231 @@
+{
+  "classes": {
+    "repositories.__init__.UserRepository": {
+      "module": "repositories.__init__",
+      "constructor_deps": [],
+      "attribute_deps": [],
+      "decorator_deps": [],
+      "interfaces": [
+        "IRepository"
+      ],
+      "lifecycle": "singleton",
+      "is_abstract": false,
+      "is_protocol": false
+    },
+    "repositories.__init__.OrderRepository": {
+      "module": "repositories.__init__",
+      "constructor_deps": [],
+      "attribute_deps": [],
+      "decorator_deps": [],
+      "interfaces": [
+        "IRepository"
+      ],
+      "lifecycle": "prototype",
+      "is_abstract": false,
+      "is_protocol": false
+    },
+    "repositories.__init__.ProductRepository": {
+      "module": "repositories.__init__",
+      "constructor_deps": [],
+      "attribute_deps": [],
+      "decorator_deps": [],
+      "interfaces": [
+        "IRepository"
+      ],
+      "lifecycle": null,
+      "is_abstract": false,
+      "is_protocol": false
+    },
+    "services.__init__.ConsoleLogger": {
+      "module": "services.__init__",
+      "constructor_deps": [],
+      "attribute_deps": [],
+      "decorator_deps": [],
+      "interfaces": [
+        "ILogger"
+      ],
+      "lifecycle": null,
+      "is_abstract": false,
+      "is_protocol": false
+    },
+    "services.__init__.UserService": {
+      "module": "services.__init__",
+      "constructor_deps": [
+        "UserRepository",
+        "ILogger"
+      ],
+      "attribute_deps": [],
+      "decorator_deps": [],
+      "interfaces": [],
+      "lifecycle": "singleton",
+      "is_abstract": false,
+      "is_protocol": false
+    },
+    "services.__init__.OrderService": {
+      "module": "services.__init__",
+      "constructor_deps": [],
+      "attribute_deps": [
+        "OrderRepository",
+        "ILogger"
+      ],
+      "decorator_deps": [],
+      "interfaces": [],
+      "lifecycle": null,
+      "is_abstract": false,
+      "is_protocol": false
+    },
+    "services.__init__.PaymentService": {
+      "module": "services.__init__",
+      "constructor_deps": [
+        "ILogger"
+      ],
+      "attribute_deps": [],
+      "decorator_deps": [],
+      "interfaces": [],
+      "lifecycle": null,
+      "is_abstract": false,
+      "is_protocol": false
+    },
+    "services.__init__.AppService": {
+      "module": "services.__init__",
+      "constructor_deps": [
+        "UserService",
+        "PaymentService"
+      ],
+      "attribute_deps": [],
+      "decorator_deps": [],
+      "interfaces": [],
+      "lifecycle": "singleton",
+      "is_abstract": false,
+      "is_protocol": false
+    },
+    "services.__init__.CircularA": {
+      "module": "services.__init__",
+      "constructor_deps": [
+        "CircularB"
+      ],
+      "attribute_deps": [],
+      "decorator_deps": [],
+      "interfaces": [],
+      "lifecycle": null,
+      "is_abstract": false,
+      "is_protocol": false
+    },
+    "services.__init__.CircularB": {
+      "module": "services.__init__",
+      "constructor_deps": [
+        "CircularA"
+      ],
+      "attribute_deps": [],
+      "decorator_deps": [],
+      "interfaces": [],
+      "lifecycle": null,
+      "is_abstract": false,
+      "is_protocol": false
+    },
+    "services.__init__.UnusedService": {
+      "module": "services.__init__",
+      "constructor_deps": [
+        "ILogger"
+      ],
+      "attribute_deps": [],
+      "decorator_deps": [],
+      "interfaces": [],
+      "lifecycle": null,
+      "is_abstract": false,
+      "is_protocol": false
+    },
+    "interfaces.__init__.IRepository": {
+      "module": "interfaces.__init__",
+      "constructor_deps": [],
+      "attribute_deps": [],
+      "decorator_deps": [],
+      "interfaces": [
+        "ABC"
+      ],
+      "lifecycle": null,
+      "is_abstract": true,
+      "is_protocol": false
+    },
+    "interfaces.__init__.IService": {
+      "module": "interfaces.__init__",
+      "constructor_deps": [],
+      "attribute_deps": [],
+      "decorator_deps": [],
+      "interfaces": [
+        "Protocol"
+      ],
+      "lifecycle": null,
+      "is_abstract": true,
+      "is_protocol": true
+    },
+    "interfaces.__init__.ILogger": {
+      "module": "interfaces.__init__",
+      "constructor_deps": [],
+      "attribute_deps": [],
+      "decorator_deps": [],
+      "interfaces": [
+        "ABC"
+      ],
+      "lifecycle": null,
+      "is_abstract": true,
+      "is_protocol": false
+    }
+  },
+  "dependencies": {
+    "services.__init__.UserService": [
+      "repositories.__init__.UserRepository",
+      "interfaces.__init__.ILogger"
+    ],
+    "services.__init__.OrderService": [
+      "interfaces.__init__.ILogger",
+      "repositories.__init__.OrderRepository"
+    ],
+    "services.__init__.PaymentService": [
+      "interfaces.__init__.ILogger"
+    ],
+    "services.__init__.AppService": [
+      "services.__init__.UserService",
+      "services.__init__.PaymentService"
+    ],
+    "services.__init__.CircularA": [
+      "services.__init__.CircularB"
+    ],
+    "services.__init__.CircularB": [
+      "services.__init__.CircularA"
+    ],
+    "services.__init__.UnusedService": [
+      "interfaces.__init__.ILogger"
+    ]
+  },
+  "cycles": [
+    [
+      "services.__init__.CircularA",
+      "services.__init__.CircularB",
+      "services.__init__.CircularA"
+    ]
+  ],
+  "lifecycle_stats": {
+    "singleton": 3,
+    "prototype": 1,
+    "unknown": 10
+  },
+  "interface_implementations": {
+    "interfaces.__init__.IRepository": [
+      "repositories.__init__.UserRepository",
+      "repositories.__init__.OrderRepository",
+      "repositories.__init__.ProductRepository"
+    ],
+    "interfaces.__init__.ILogger": [
+      "services.__init__.ConsoleLogger"
+    ]
+  },
+  "unused_dependencies": [
+    "repositories.__init__.ProductRepository",
+    "services.__init__.ConsoleLogger",
+    "services.__init__.OrderService",
+    "services.__init__.UnusedService",
+    "interfaces.__init__.IRepository",
+    "interfaces.__init__.IService"
+  ]
+}
